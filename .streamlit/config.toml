@@ -1,0 +1,26 @@
+# The look of the page: a light, corporate theme with a navy sidebar
+
+[theme]
+base = "light"
+primaryColor = "#2457D6"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F5FB"
+textColor = "#111C33"
+linkColor = "#2457D6"
+borderColor = "#D3DBEA"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
+codeTextColor = "#1D3F94"
+codeBackgroundColor = "#E9EFFC"
+baseRadius = "0.4rem"
+
+# The sidebar has its own colours
+[theme.sidebar]
+backgroundColor = "#0F1B33"
+secondaryBackgroundColor = "#1C2C4E"
+textColor = "#E8EDF8"
+primaryColor = "#7FA6FF"
+borderColor = "#33466F"
+
+[browser]
+gatherUsageStats = false
