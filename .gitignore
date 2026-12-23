@@ -1,0 +1,23 @@
+# secrets (never upload)
+.env
+.streamlit/secrets.toml
+
+# big or rebuildable folders
+.venv/
+handbook_repo/
+__pycache__/
+
+# data the live app doesn't need
+data/raw/
+data/processed/pages.jsonl
+data/eval/
+
+# one-time tests and personal files
+test_groq.py
+test_jev.py
+check_memory.py
+answer_key_checker.html
+notes.md
+PROJECT_LOG.md
+log_addition_dec22.md
+.DS_Store
