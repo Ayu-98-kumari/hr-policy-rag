@@ -69,6 +69,10 @@ def generate_answer(question, chunks):
     if not text:
         text = REFUSAL_TEXT   # safety net: an empty reply is never treated as an answer
 
+    # NEW: the model sometimes cites as 【1†L1-L4】 or 【1】. Turn these into [1],
+    # so the code below finds them and the app can show the sources
+    text = re.sub(r"【(\d+)[^】]*】", r"[\1]", text)
+
     refused = text.startswith(REFUSAL_TEXT)
 
     # Find the citation numbers used in the answer, e.g. "[1]" "[3]" -> [1, 3]

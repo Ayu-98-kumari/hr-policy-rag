@@ -12,8 +12,7 @@ from retrieval import bm25_search, semantic_search, rrf_combine, rerank, chunks,
 from rewrite import rewrite_query, same_meaning
 
 # ----- Section 2: Settings -----
-ANSWER_THRESHOLD = 0.0   # lowest reranker score we answer with.
-                         # PLACEHOLDER: will be tuned on the dev set
+ANSWER_THRESHOLD = -7.5   # lowest reranker score we answer with (tuned on the dev set, Dec 24)
 TOP_K = 5                # chunks returned (and later sent to the answering LLM)
 
 

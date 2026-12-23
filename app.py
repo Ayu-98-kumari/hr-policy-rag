@@ -255,7 +255,7 @@ def show_bubble(message, icon):
         if result:
             # Small labels: the outcome and the search type
             outcome = {"answer": ":green-badge[:material/verified: Answered from the handbook]",
-                       "refuse": ":gray-badge[:material/block: Not in the handbook]",
+                       "refuse": ":gray-badge[:material/block: Not enough evidence]",
                        "clarify": ":orange-badge[:material/help: Needs your confirmation]",
                        }[result["outcome"]]
             st.markdown(f"{outcome} :blue-badge[:material/search: {MODES[message['mode']][0]}]")
