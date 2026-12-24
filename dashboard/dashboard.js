@@ -8,7 +8,7 @@ const MARKS = { correct: "Correct answer", refused: "Correctly refused",
                 partly: "Partly right", wrong: "Wrong" };
 const METHODS = { bm25: "BM25", semantic: "Semantic", hybrid: "Hybrid",
                   rerank: "Hybrid + reranker", "full pipeline": "Full pipeline" };
-const SHOW_FIRST = 6;                 // questions shown before "Show all"
+const SHOW_FIRST = 6;                 // questions shown before "Show more"
 const LOW = -12, HIGH = 7;            // the ends of the refusal score line
 
 // ----- 2. Small helpers -----
@@ -52,7 +52,8 @@ export default function ({ data, parentElement }) {
   root.dataset.ready = "yes";
 
   // What the visitor has chosen
-  const state = { type: "all", mark: "all", a: "full pipeline", b: "semantic", limit: data.limit, all: false };
+  const state = { type: "all", mark: "all", a: "full pipeline", b: "semantic", limit: data.limit, all: false,
+    list: false };                       // is the list of questions open?
 
   // The hover box
   const tip = root.appendChild(el("div", "tip"));
@@ -72,7 +73,15 @@ export default function ({ data, parentElement }) {
   }
 
   // ----- 4. The filters -----
+  // The title row, with the button that opens and closes the filters
+  const head = root.appendChild(el("div", "head"));
+  head.append(el("h2", "", "How well does it work?"), el("span", "soft", `${data.questions.length} test questions, marked by hand`));
+  const toggle = head.appendChild(el("button", "chip toggle"));
   const filters = root.appendChild(el("div", "filters"));
+  filters.hidden = true;                 // closed at first, so the page starts calm
+  toggle.onclick = () => { filters.hidden = !filters.hidden; update(); };
+  const clear = head.appendChild(el("button", "chip clear", "Clear"));
+  clear.onclick = () => { state.type = state.mark = "all"; state.all = false; update(); };
   function chips(label, options, key) {
     const row = filters.appendChild(el("div", "chips"));
     row.append(el("span", "soft", label));
@@ -92,9 +101,12 @@ export default function ({ data, parentElement }) {
 
   // Click the same slice again to remove the filter
   const toggleMark = (mark) => {
-    state.mark = state.mark === mark ? "all" : mark; state.all = false; update();
+    state.mark = state.mark === mark ? "all" : mark; state.all = false;
+    state.list = state.mark !== "all";   // a click on the donut also opens the matching questions
+    update();
   };
 
+  const cards = root.appendChild(el("div", "cards"));      // the row of number cards
   const grid = root.appendChild(el("div", "grid"));
   function card(className, title) {
     const box = grid.appendChild(el("section", `card ${className}`));
@@ -104,7 +116,7 @@ export default function ({ data, parentElement }) {
 
   // ----- 5. The number cards -----
   function numberCard(label, colour) {
-    const box = card("span3 kpi");
+    const box = cards.appendChild(el("section", "card kpi"));
     box.style.setProperty("--c", `var(--${colour})`);
     box.append(el("p", "", label));
     const number = box.appendChild(el("div", "number", "0")), note = box.appendChild(el("p", "soft"));
@@ -117,7 +129,21 @@ export default function ({ data, parentElement }) {
     time: numberCard("Response time", "partly"),
   };
 
-  // ----- 6. The donut -----
+  // ----- 6. The search bars -----
+  const barCard = card("span8 wide searches", "Which search finds the right section?");
+  barCard.append(el("p", "soft", "How often it was in the top 5 results. Click a bar to compare it below."));
+  const barBox = barCard.appendChild(el("div", "bars")), bars = {};
+  for (const [key, name] of Object.entries(METHODS)) {
+    const button = barBox.appendChild(el("button", "bar"));
+    button.append(el("span", "", name));
+    const fill = button.appendChild(el("div", "track")).appendChild(el("div", "fill"));
+    const value = button.appendChild(el("span", "value"));
+    bars[key] = { button, fill, share: value.appendChild(el("b")), count: value.appendChild(el("span", "soft")), mrr: 0 };
+    button.onclick = () => { if (key !== state.a) { state.b = key; update(); } };
+    hover(button, () => `${name}: ${bars[key].count.textContent} found, MRR ${bars[key].mrr.toFixed(2)}`);
+  }
+
+  // ----- 7. The donut -----
   const SVG = "http://www.w3.org/2000/svg", R = 70, ROUND = 2 * Math.PI * R;
   const donutCard = card("span4", "All test questions");
   const donut = donutCard.appendChild(document.createElementNS(SVG, "svg"));
@@ -133,8 +159,8 @@ export default function ({ data, parentElement }) {
     slices[mark] = c;
     const button = legendBox.appendChild(el("button"));
     const dot = button.appendChild(el("span", "dot")); dot.style.setProperty("--c", `var(--${mark})`);
-    button.append(name);
     legend[mark] = { button, count: button.appendChild(el("b")) };
+    button.append(name);
     button.onclick = () => toggleMark(mark);
     hover(c, () => `${name}: ${legend[mark].count.textContent}. Click to filter`);
   }
@@ -144,20 +170,6 @@ export default function ({ data, parentElement }) {
   middleNote.setAttribute("x", 90); middleNote.setAttribute("y", 116); middleNote.setAttribute("class", "small");
   middleNote.textContent = "questions";
   donutCard.append(legendBox);
-
-  // ----- 7. The search bars -----
-  const barCard = card("span8 wide searches", "Which search finds the right section?");
-  barCard.append(el("p", "soft", "How often it was in the top 5 results. Click a bar to compare it below."));
-  const barBox = barCard.appendChild(el("div", "bars")), bars = {};
-  for (const [key, name] of Object.entries(METHODS)) {
-    const button = barBox.appendChild(el("button", "bar"));
-    button.append(el("span", "", name));
-    const fill = button.appendChild(el("div", "track")).appendChild(el("div", "fill"));
-    const value = button.appendChild(el("span", "value"));
-    bars[key] = { button, fill, share: value.appendChild(el("b")), count: value.appendChild(el("span", "soft")), mrr: 0 };
-    button.onclick = () => { if (key !== state.a) { state.b = key; update(); } };
-    hover(button, () => `${name}: ${bars[key].count.textContent} found, MRR ${bars[key].mrr.toFixed(2)}`);
-  }
 
   // ----- 8. Comparing two methods -----
   const compare = card("span6 wide", "Compare two search methods");
@@ -222,8 +234,12 @@ export default function ({ data, parentElement }) {
 
   // ----- 10. The questions -----
   const listCard = card("span12", "");
-  const listTitle = listCard.appendChild(el("h3")), list = listCard.appendChild(el("div", "list"));
-  const more = listCard.appendChild(el("button", "chip more"));
+  const listTitle = listCard.appendChild(el("button", "fold")), list = listCard.appendChild(el("div", "list"));
+  listTitle.onclick = () => { state.list = !state.list; update(); };
+  const foot = listCard.appendChild(el("div", "verdict foot"));
+  const more = foot.appendChild(el("button", "chip"));
+  const all = foot.appendChild(el("a", "link", "All questions available on GitHub"));
+  Object.assign(all, { href: data.all_answers, target: "_blank", rel: "noopener" });
   more.onclick = () => { state.all = true; update(); };
 
   function questionRow(q) {
@@ -251,7 +267,7 @@ export default function ({ data, parentElement }) {
 
   // Open one question and scroll to it
   function openQuestion(id) {
-    state.all = true; update();
+    state.all = state.list = true; state.extra = id; update();
     const row = list.querySelector(`[data-id="${id}"]`);
     row.open = true;
     row.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -262,6 +278,13 @@ export default function ({ data, parentElement }) {
     root.querySelectorAll("[data-type]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.type === state.type));
     root.querySelectorAll("[data-mark]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mark === state.mark));
 
+    // The filter button names the active filters, so nobody wonders why the numbers changed
+    const active = [state.type !== "all" && TYPES[state.type], state.mark !== "all" && MARKS[state.mark]].filter(Boolean);
+    toggle.textContent = `Filters${active.length ? ": " + active.join(", ") : ""} ${filters.hidden ? "+" : "−"}`;
+    toggle.setAttribute("aria-expanded", !filters.hidden);
+    toggle.classList.toggle("active", active.length > 0);
+    clear.hidden = !active.length;
+
     const ofType = data.questions.filter((q) => state.type === "all" || q.type === state.type);
     const shown = ofType.filter((q) => state.mark === "all" || q.mark === state.mark);
     const good = shown.filter((q) => q.ranks), bad = shown.filter((q) => !q.ranks);
@@ -271,8 +294,8 @@ export default function ({ data, parentElement }) {
       countTo(box.number, total ? count / total : null, format);
       box.note.textContent = total ? note(count, total) : "None in this selection";
     };
-    fill(kpi.correct, good.filter((q) => q.mark === "correct").length, good.length, (c, t) => `${c} of ${t} answerable questions`);
-    fill(kpi.refused, bad.filter((q) => q.mark === "refused").length, bad.length, () => "Questions with no answer in the handbook",
+    fill(kpi.correct, good.filter((q) => q.mark === "correct").length, good.length, (c, t) => `${c} of ${t} questions`);
+    fill(kpi.refused, bad.filter((q) => q.mark === "refused").length, bad.length, () => "Unanswerable questions",
       (x) => `${Math.round(x * bad.length)} of ${bad.length}`);      // only a few, so a count is fairer than a %
     fill(kpi.found, good.filter((q) => q.ranks["full pipeline"]).length, good.length, (c, t) => `In the top 5 for ${c} of ${t}`);
     const seconds = median(good.filter((q) => q.answered).map((q) => q.seconds));
@@ -328,13 +351,17 @@ export default function ({ data, parentElement }) {
     }
     if (!good.length) tiles.append(el("span", "soft", "No answerable questions in this selection."));
 
-    // Questions
-    listTitle.textContent = `Questions (${shown.length})`;
-    const visible = state.all ? shown : shown.slice(0, SHOW_FIRST);
+    // Questions: the listed ones, plus one that the visitor opened from a square
+    const listed = shown.filter((q) => q.listed || q.id === state.extra);
+    const filtered = state.type !== "all" || state.mark !== "all";
+    listTitle.textContent = `Some test questions${filtered ? ` (${listed.length})` : ""} ${state.list ? "−" : "+"}`;
+    listTitle.setAttribute("aria-expanded", state.list);
+    list.hidden = foot.hidden = !state.list;
+    const visible = state.all ? listed : listed.slice(0, SHOW_FIRST);
     list.replaceChildren(...visible.map(questionRow));
-    if (!shown.length) list.append(el("p", "soft", "No questions match these filters. Choose \"All\" to see them again."));
-    more.style.display = visible.length < shown.length ? "" : "none";
-    more.textContent = `Show all ${shown.length}`;
+    if (!listed.length) list.append(el("p", "soft", "No questions match these filters. Choose \"All\" to see them again."));
+    more.hidden = visible.length === listed.length;
+    more.textContent = "Show more";
   }
 
   // Draw the empty charts first, then fill them, so they visibly grow

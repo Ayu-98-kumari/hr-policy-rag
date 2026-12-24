@@ -1,0 +1,89 @@
+/* flow.css: the look of the animated pipeline on the "How it works" page */
+
+.flow {
+  --card: #131D33; --line: #2B3A5C; --ink: #EDF2FC; --soft: #A3B1CD; --deep: #0F182C;
+  color: var(--ink); font-size: 15px; line-height: 1.5; container-type: inline-size;
+}
+.flow * { box-sizing: border-box; }
+.flow p, .flow h3 { margin: 0; }
+.flow button { font: inherit; color: inherit; cursor: pointer; }
+.flow :focus-visible { outline: 2px solid #4C82F7; outline-offset: 2px; }
+.flow .soft { color: var(--soft); font-size: 14px; }
+
+/* ----- 1. The example questions ----- */
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 4px 0 18px; }
+.example { background: var(--card); border: 1px solid var(--line); border-radius: 30px; padding: 6px 16px; font-size: 13.5px !important; transition: border-color .2s, background .2s; }
+.example:hover { border-color: var(--soft); }
+.example[aria-pressed="true"] { background: #1F4FC4; border-color: #4C82F7; }
+
+/* ----- 2. The two halves: the map on the left, the story on the right ----- */
+.halves { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 16px; align-items: start; position: relative; scroll-margin-top: 48px; }
+@container (max-width: 700px) { .halves { grid-template-columns: minmax(0, 1fr); } }
+
+/* ----- 3. The map ----- */
+.map {
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px;
+  min-height: min(calc(100vh - 62px), 760px); align-content: space-between;   /* fills the screen */
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px;
+  background: radial-gradient(circle, rgba(140,165,215,.16) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--deep);
+}
+.map svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.edge { fill: none; stroke: #34466F; stroke-width: 2; transition: stroke .4s; }
+.edge.on { stroke: var(--c); stroke-width: 3.5; stroke-dasharray: 9 7; animation: run 0.9s linear infinite; }
+@keyframes run { to { stroke-dashoffset: -16; } }
+.edge-label { fill: var(--soft); font-size: 12px; paint-order: stroke; stroke: var(--deep); stroke-width: 5px; }
+.ball { fill: white; opacity: 0; filter: drop-shadow(0 0 7px #8DB5FF) drop-shadow(0 0 14px #4C82F7); }
+
+.node {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; min-height: 48px;
+  padding: 5px 10px; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, #1A2540);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 20%, var(--card)), var(--card));
+  text-align: left; opacity: .62; transition: opacity .35s, box-shadow .35s, border-color .35s, transform .35s;
+}
+.node:hover { opacity: 1; }
+.node.on { opacity: 1; border-color: var(--c); }
+.node.now { transform: scale(1.05); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent), 0 0 30px color-mix(in srgb, var(--c) 55%, transparent); }
+.node.busy { animation: working .75s ease-in-out infinite alternate; }      /* "this step is running" */
+@keyframes working {
+  from { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 20%, transparent), 0 0 12px color-mix(in srgb, var(--c) 30%, transparent); }
+  to { box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 38%, transparent), 0 0 46px color-mix(in srgb, var(--c) 85%, transparent); }
+}
+.node svg { flex: none; width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: var(--c); stroke: #0B1220; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.node b { display: block; white-space: nowrap; font-size: 13.5px; line-height: 1.3; font-weight: 650; }
+.node small { display: block; font-size: 12px; line-height: 1.35; color: var(--soft); }
+.node .value { position: absolute; top: -13px; right: -10px; padding: 1px 9px; border-radius: 20px; background: var(--c); color: #0B1220; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; }
+.node.on .value.has { opacity: 1; transform: none; }
+.node .info { position: absolute; right: -6px; bottom: -6px; background: #1A2747; width: 17px; height: 17px; border-radius: 50%; border: 1.3px solid var(--soft); color: var(--soft); font-size: 11px; line-height: 14px; text-align: center; font-weight: 700; }
+.node:hover .info { color: var(--ink); border-color: var(--ink); }
+.last { margin-top: 24px; }              /* more room for the arrows into the last row */
+.middle { grid-column: 2; } .left { grid-column: 1; } .right { grid-column: 3; }
+@container (max-width: 560px) {
+  .map { padding: 16px 10px; gap: 34px 8px; } .node { flex-direction: column; gap: 5px; text-align: center; padding: 9px 5px; }
+  .node b { font-size: 13px; white-space: normal; } .node svg { width: 26px; height: 26px; }
+}
+
+/* ----- 4. The story next to the map ----- */
+.story { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 18px 20px; }
+.story h3 { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--soft); }
+.now-step { min-height: 205px; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 16px; }
+.step { animation: arrive .35s ease both; }
+.step b { display: block; font-size: 18px; font-weight: 650; margin: 2px 0 6px; }
+.step .big { font-size: 30px; font-weight: 750; line-height: 1.2; color: var(--c); margin-bottom: 6px; }
+.step p { font-size: 14px; color: #D3DDF1; }
+.step p.soft { font-size: 12.5px; color: var(--soft); }
+@keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+.dots { display: flex; gap: 7px; min-height: 14px; margin-bottom: 16px; }
+.dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; background: var(--c); opacity: .4; }
+.dot.chosen { opacity: 1; outline: 2px solid var(--c); outline-offset: 2px; }
+.tool { background: #1C2947; border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px; font-size: 13px !important; }
+.tool:hover { border-color: var(--soft); }
+
+/* ----- 5. The pop-up that explains a step ----- */
+.popup { position: absolute; z-index: 5; width: 285px; padding: 14px 16px 15px; border-radius: 12px; border: 1px solid #45598A; border-top: 4px solid var(--c); background: #1A2747; box-shadow: 0 16px 46px rgba(0,0,0,.6); animation: pop .18s ease; }
+.popup b { display: block; font-size: 15px; margin: 0 26px 4px 0; }
+.popup p { font-size: 14px; color: #D3DDF1; }
+.popup button { position: absolute; top: 8px; right: 9px; width: 26px; height: 26px; border: 0; border-radius: 6px; background: none; font-size: 17px !important; line-height: 1; }
+.popup button:hover { background: #2B3A5C; }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } }
+
+@media (prefers-reduced-motion: reduce) { .flow *, .edge.on { animation: none !important; transition: none !important; } }

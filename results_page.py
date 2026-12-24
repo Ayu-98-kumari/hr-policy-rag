@@ -1,5 +1,5 @@
 # results_page.py
-# The Results page: an interactive dashboard of the final test.
+# The results dashboard on the Home page: an interactive view of the final test.
 # This file prepares the data. The dashboard itself is in the dashboard/ folder:
 #   dashboard.js  = what it does (filters, clicks, animation)
 #   dashboard.css = how it looks (colours, sizes, layout)
@@ -28,8 +28,15 @@ MISTAKES = {
     "q40": ("partly", "It gives the rule, but doesn't say that Brazil isn't on the list."),
 }
 
+# The 15 questions in the list: all 5 mistakes, 7 correct answers and 3 refusals.
+# The other 15 count in every number and chart, and all 30 are on GitHub
+LISTED = [*MISTAKES, "q33", "q31", "q02", "q11", "q26", "q27", "q38", "q44", "q49", "q46"]
+ALL_ANSWERS = ("https://github.com/Ayu-98-kumari/hr-policy-rag/blob/main/"
+               "data/eval/final_test_answers.txt")
+
 # This page is wider than the others, so more of the dashboard fits on the screen
-WIDE = "<style>.stMainBlockContainer {max-width: 1320px; padding-top: 4rem;}</style>"
+WIDE = ("<style>.stMainBlockContainer {max-width: 1320px; padding: 3.25rem 2.5rem 6rem;}"
+        "@media (max-width: 640px) {.stMainBlockContainer {padding: 4rem 1rem 6rem;}}</style>")
 
 
 # ----- Section 3: Prepare the data -----
@@ -50,7 +57,7 @@ def load_data():
             "id": qid,
             "type": r["type"] if answerable else "unanswerable",
             "question": r["question"], "expected": r["expected"], "answer": r["answer"],
-            "mark": mark, "reason": reason,
+            "mark": mark, "reason": reason, "listed": qid in LISTED,
             "answered": r["outcome"] == "answer", "seconds": r["seconds"],
             "ranks": r["ranks"] if answerable else None,   # where each search put the right section
         })
@@ -64,20 +71,17 @@ def load_data():
         "score": r["s_rew"] if r["chosen"] == "rewritten" else r["s_orig"],
     } for r in dev if r["type"] != "partial"]              # partial ones fit neither group
 
-    return {"questions": questions, "dev": points, "limit": NEW_LIMIT, "old_limit": OLD_LIMIT}
+    return {"questions": questions, "dev": points, "limit": NEW_LIMIT, "old_limit": OLD_LIMIT,
+            "all_answers": ALL_ANSWERS}
 
 
 # ----- Section 4: The page -----
 
 def results_page():
     st.html(WIDE)
-    st.title("How well does it work?", anchor=False)
     if not (TEST_PATH.exists() and DEV_PATH.exists()):
         st.info("The results files are missing.")
         return
-
-    st.markdown("I tested the chatbot once on 30 questions that were never used to tune it, and "
-                "marked the answers by hand. Use the filters or click the charts to explore.")
 
     # Give the dashboard its look and its behaviour, then send it the data
     dashboard = st.components.v2.component(
@@ -88,4 +92,3 @@ def results_page():
     )
     dashboard(data=load_data(), key="results_dashboard")
 
-    st.caption("This is a small test: one question changes the score by about 4 points.")
