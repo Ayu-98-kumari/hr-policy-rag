@@ -1,0 +1,105 @@
+/* dashboard.css: the look of the Results dashboard */
+
+/* ----- 1. Colours. Each colour always means the same thing ----- */
+.dash {
+  --card: #131D33; --line: #263453; --track: #1C2947; --ink: #EDF2FC; --soft: #A3B1CD;
+  --correct: #0FB5A6; --partly: #CC8A10; --wrong: #E5405A; --refused: #9A7DFF;
+  --a: #1E9BF0; --b: #EE5FA0;      /* the two search methods being compared */
+  color: var(--ink); font-size: 15px; line-height: 1.5;
+  container-type: inline-size;     /* lets the layout react to the available width */
+}
+.dash * { box-sizing: border-box; }
+.dash button, .dash select { font: inherit; color: inherit; cursor: pointer; }
+.dash :focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+.dash h3 { font-size: 17px; font-weight: 650; margin: 0; }
+.dash p { margin: 0; }
+.soft { color: var(--soft); font-size: 14px; }
+
+/* ----- 2. The grid of cards ----- */
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.span3 { grid-column: span 3; } .span4 { grid-column: span 4; }
+.span6 { grid-column: span 6; } .span8 { grid-column: span 8; } .span12 { grid-column: span 12; }
+@container (max-width: 860px) { .span3, .span4, .span6, .span8 { grid-column: span 6; } .wide { grid-column: span 12; } }
+@container (max-width: 560px) { .span4, .span6, .span8 { grid-column: span 12; } .card { padding: 16px; } }
+
+/* ----- 3. The filters at the top ----- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 14px; transition: background .2s, border-color .2s; }
+.chip:hover { border-color: var(--soft); }
+.chip[aria-pressed="true"] { background: #1F4FC4; border-color: #4C82F7; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; background: var(--c); }
+
+/* ----- 4. The number cards ----- */
+.number { font-size: 38px; font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.kpi { background: linear-gradient(150deg, color-mix(in srgb, var(--c) 26%, var(--card)), var(--card) 70%); }
+
+/* ----- 5. The donut ----- */
+.donut { display: block; width: 100%; max-width: 210px; margin: 14px auto; }
+.donut circle.slice { fill: none; stroke-width: 20; cursor: pointer; transition: stroke-dasharray .9s ease, stroke-dashoffset .9s ease, opacity .25s; }
+.donut circle.slice:hover { stroke-width: 24; }
+.donut text { fill: var(--ink); text-anchor: middle; font-weight: 750; font-size: 34px; }
+.donut text.small { fill: var(--soft); font-weight: 400; font-size: 13px; }
+.legend { display: grid; gap: 2px; }
+.legend button { display: flex; align-items: center; background: none; border: 0; border-radius: 6px; padding: 4px 6px; font-size: 14px; text-align: left; }
+.legend button:hover { background: var(--track); }
+.legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* ----- 6. The search bars ----- */
+.searches { display: flex; flex-direction: column; }
+.bars { display: grid; gap: 14px; margin-top: 18px; flex: 1; align-content: space-evenly; }
+.bar { display: grid; grid-template-columns: 138px 1fr 112px; gap: 12px; align-items: center; background: none; border: 0; padding: 0; text-align: left; width: 100%; }
+.track { height: 34px; background: var(--track); border-radius: 6px; overflow: hidden; }
+.fill { height: 100%; width: 0; border-radius: 0 6px 6px 0; background: #5A6C93; transition: width .9s cubic-bezier(.2,.8,.2,1), background .3s; }
+.bar:hover .fill { filter: brightness(1.2); }
+.bar.a .fill { background: var(--a); } .bar.b .fill { background: var(--b); }
+.bar .value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar .value b { font-size: 17px; margin-right: 6px; }
+@container (max-width: 560px) { .bar { grid-template-columns: 1fr auto; gap: 4px 10px; } .bar .track { grid-column: 1 / -1; grid-row: 2; } }
+
+/* ----- 7. Comparing two methods ----- */
+.pick { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 12px 0; }
+.pick select { background: var(--track); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: 8px; padding: 6px 10px; max-width: 100%; }
+.tiles { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+.tile { width: 34px; height: 34px; border-radius: 7px; border: 0; background: var(--c); transition: transform .15s, background .4s; }
+.tile:hover { transform: scale(1.15); }
+.tile.none { background: transparent; border: 2px solid #5A6C93; }
+.tile.both { background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); }
+.keys { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+.key { display: inline-flex; align-items: center; gap: 7px; }
+.key i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+.key i.both { background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); }
+.key i.none { background: transparent; border: 2px solid #5A6C93; }
+
+/* ----- 8. The refusal limit ----- */
+.plot { position: relative; height: 132px; margin: 14px 10px 4px; }
+.plot .lane { position: absolute; left: -10px; right: -10px; height: 48px; border-radius: 8px; background: var(--track); }
+.plot .lane span { position: absolute; right: 10px; top: 2px; font-size: 12px; color: var(--soft); }
+.plot .point { position: absolute; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; background: var(--c); border: 2px solid var(--track); padding: 0; transition: opacity .25s, background .25s; }
+.plot .point.blocked { background: transparent; border-color: var(--c); }
+.plot .line { position: absolute; top: 0; bottom: 14px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); }
+.plot .refusing { position: absolute; left: -10px; top: 0; bottom: 14px; border-radius: 8px 0 0 8px; background: repeating-linear-gradient(135deg, rgba(229,64,90,.18) 0 6px, transparent 6px 12px); pointer-events: none; }
+.dash input[type=range] { width: 100%; margin: 0; accent-color: #4C82F7; cursor: ew-resize; display: block; }
+.verdict { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; align-items: center; }
+.link { background: none; border: 0; padding: 0; color: #8DB5FF !important; text-decoration: underline; font-size: 14px; }
+
+/* ----- 9. The questions ----- */
+.list { display: grid; gap: 8px; margin-top: 14px; }
+.list details { border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 8px; background: #0F182C; }
+.list summary { display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; cursor: pointer; list-style: none; }
+.list summary::-webkit-details-marker { display: none; }
+.list summary:hover { background: var(--track); }
+.list summary .mark { margin-left: auto; color: var(--soft); font-size: 13px; white-space: nowrap; }
+.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; padding: 4px 14px 16px; }
+.detail .full { grid-column: 1 / -1; }
+.detail h4 { font-size: 13px; font-weight: 600; color: var(--soft); margin: 0 0 3px; }
+@container (max-width: 560px) { .detail { grid-template-columns: 1fr; } }
+.places { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+.more { margin-top: 12px; }
+
+/* ----- 10. The small box that appears when you hover ----- */
+.tip { position: fixed; z-index: 99; max-width: 280px; padding: 8px 11px; border-radius: 8px; background: #EDF2FC; color: #0F1B33; font-size: 13px; line-height: 1.4; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .dash * { transition: none !important; } }

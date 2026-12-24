@@ -1,0 +1,877 @@
+{
+  "commit": "3d65955",
+  "settings": {
+    "refusal_limit": -7.5,
+    "meaning_limit": 0.8,
+    "rewrite_model": "openai/gpt-oss-20b",
+    "rewrite_prompt": "v1",
+    "answer_model": "openai/gpt-oss-120b",
+    "answer_prompt": "v1"
+  },
+  "questions": {
+    "q33": {
+      "group": "answerable",
+      "type": "country",
+      "question": "I'm based in Belgium. If a bullying issue can't be sorted out internally, who else can I turn to?",
+      "expected": "You can contact Mensura, an external health and safety service, and ask for an informal or formal psychosocial intervention. Their advisor investigates and reports to you and the People Business Partner with a recommendation.",
+      "outcome": "answer",
+      "answer": "If the matter cannot be resolved internally, you may contact the external health‑and‑safety service Mensura, which handles informal or formal psychosocial interventions for bullying, harassment or sexual harassment complaints in Belgium [1].",
+      "cited": [
+        "anti-harassment#23"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 2,
+        "semantic": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "I'm based in Belgium. If a bullying issue can't be sorted out internally, who else can I turn to?",
+        "rewritten": "If a bullying issue cannot be resolved internally, who can I approach for assistance?",
+        "same_meaning": false,
+        "meaning_probability": 0.72,
+        "path": "B",
+        "s_orig": -2.892164945602417,
+        "s_rew": null,
+        "chosen": "original"
+      },
+      "seconds": 2.1419083329383284
+    },
+    "q35": {
+      "group": "answerable",
+      "type": "country",
+      "question": "My contract in the Netherlands is temporary. What usually happens when the first year is up?",
+      "expected": "GitLab starts with one 12-month fixed-term contract. If you're in good standing, you then get an indefinite agreement from your second year. Your manager must tell you at least 1 month before the end, and nobody can have more than three fixed-term contracts in a row.",
+      "outcome": "answer",
+      "answer": "After a 12‑month fixed‑term contract in the Netherlands, GitLab normally offers an indefinite (permanent) agreement for the second year if the team member is in good standing [3]; the best‑practice approach is to issue one 1‑year fixed‑term contract before moving to an indefinite contract [2]. If performance concerns arise, the manager may discuss alternatives with the Team Member Relations Team, which could lead to another fixed‑term extension or termination [3].",
+      "cited": [
+        "contracts-probation-periods#34",
+        "contracts-probation-periods#30"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 1,
+        "semantic": 3,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "My contract in the Netherlands is temporary. What usually happens when the first year is up?",
+        "rewritten": "What typically occurs at the end of the first year of a temporary contract in the Netherlands?",
+        "same_meaning": true,
+        "meaning_probability": 0.95,
+        "path": "A2",
+        "s_orig": 1.4804275035858154,
+        "s_rew": 1.3495283126831055,
+        "chosen": "original"
+      },
+      "seconds": 1.6662247489439324
+    },
+    "q31": {
+      "group": "answerable",
+      "type": "country",
+      "question": "I'm leaving my German employment contract to move to another GitLab country. Can I just e-sign my termination papers?",
+      "expected": "No. Germany still requires a wet-ink signature on termination documents, so your resignation letter or Mutual Termination Agreement must be physically signed by an authorised signatory and mailed. Postage can be reimbursed.",
+      "outcome": "answer",
+      "answer": "No. In Germany a resignation letter or Mutual Termination Agreement must be signed with wet‑ink by an authorised GitLab signatory for the German entity; e‑signatures are not sufficient [2].",
+      "cited": [
+        "relocation#36"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "I'm leaving my German employment contract to move to another GitLab country. Can I just e-sign my termination papers?",
+        "rewritten": "Can I electronically sign my termination documents when resigning from a German employment contract to relocate to another GitLab country?",
+        "same_meaning": true,
+        "meaning_probability": 0.95,
+        "path": "A2",
+        "s_orig": 3.5250120162963867,
+        "s_rew": 4.693897247314453,
+        "chosen": "rewritten"
+      },
+      "seconds": 2.0301220420515165
+    },
+    "q01": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "What do I get from the company when I hit five years of service?",
+      "expected": "At your five-year anniversary you can choose a GitLab-branded computer backpack. You don't have to do anything: the vendor emails you a redemption link on the day.",
+      "outcome": "answer",
+      "answer": "GitLab can help you obtain the Dutch 30 % tax ruling, which provides a tax‑free allowance equal to 30 % of your salary for up to five years of employment [1][4]. After the five‑year period the ruling ends and the tax advantage is no longer available.",
+      "cited": [
+        "visas#12",
+        "visas#14"
+      ],
+      "cited_right_section": false,
+      "ranks": {
+        "full pipeline": null,
+        "bm25": null,
+        "semantic": null,
+        "hybrid": null,
+        "rerank": 5
+      },
+      "record": {
+        "question": "What do I get from the company when I hit five years of service?",
+        "rewritten": "What benefits does the company provide after an employee completes five years of service?",
+        "same_meaning": true,
+        "meaning_probability": 0.91,
+        "path": "A2",
+        "s_orig": -6.280641555786133,
+        "s_rew": -3.4788718223571777,
+        "chosen": "rewritten"
+      },
+      "seconds": 2.123459500959143
+    },
+    "q07": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "How long does it take the employee relations team to get back to me after I email them about a private matter?",
+      "expected": "They respond within one business day. Write to teammemberrelations@gitlab.com.",
+      "outcome": "answer",
+      "answer": "The Team Member Relations team will respond within one business day after you email them about a private matter[1].",
+      "cited": [
+        "team-member-relations#3"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 1,
+        "semantic": null,
+        "hybrid": 2,
+        "rerank": 1
+      },
+      "record": {
+        "question": "How long does it take the employee relations team to get back to me after I email them about a private matter?",
+        "rewritten": "What is the typical response time for the employee relations team after an employee emails them regarding a private matter?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -0.3640679121017456,
+        "s_rew": -0.10525110363960266,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.8877354989526793
+    },
+    "q11": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "How long do I need to stay in my current position before I can apply for a different internal opening?",
+      "expected": "Normally 6 months in your current role (12 months for SDR/BDR roles). Exceptions exist for business-impact cases, such as moving from an interim role to a permanent one, and for business-driven transfers such as realignments.",
+      "outcome": "answer",
+      "answer": "You must generally be in your current role for 6 months before you can apply for another internal position, but SDR/BDR roles require 12 months [1]. Exceptions that can waive this timing include business‑impact moves, business‑driven transfers (e.g., realignments), or other approved cases [1][2].",
+      "cited": [
+        "promotions-transfers#30",
+        "promotions-transfers#31"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 4,
+        "semantic": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "How long do I need to stay in my current position before I can apply for a different internal opening?",
+        "rewritten": "What is the required tenure in my current role before I may apply for another internal position?",
+        "same_meaning": true,
+        "meaning_probability": 0.97,
+        "path": "A2",
+        "s_orig": 0.7812347412109375,
+        "s_rew": 2.228477954864502,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.8685808739392087
+    },
+    "q09": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "Once I'm hired, will the company keep re-running my background check periodically?",
+      "expected": "No. Beyond the pre-hire/onboarding screening, current team members are not re-screened. You can opt in to an extra screening if it's needed to work with specific customers.",
+      "outcome": "answer",
+      "answer": "GitLab does not automatically re‑run background checks on an ongoing basis; after the initial pre‑hire screening, no periodic re‑screenings are required for current team members unless they opt‑in or a specific customer request triggers an additional check[1].",
+      "cited": [
+        "contracts-probation-periods#7"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 2,
+        "semantic": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "Once I'm hired, will the company keep re-running my background check periodically?",
+        "rewritten": "Will the company periodically re-run my background check after I am hired?",
+        "same_meaning": true,
+        "meaning_probability": 0.97,
+        "path": "A2",
+        "s_orig": -4.164972305297852,
+        "s_rew": -2.516986608505249,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.673257208080031
+    },
+    "q02": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "Am I allowed to use a thumb stick or portable hard disk with my company computer?",
+      "expected": "No. They are not allowed and are blocked by default. If you have a business need, you can open an exception request, and Corporate Security will help set up an encrypted, password-protected device.",
+      "outcome": "answer",
+      "answer": "No—you cannot use USB flash drives or portable hard disks on a GitLab‑managed device under normal circumstances; the policy blocks them by default and they are only permitted after you submit an approved exception request for a business need[2].",
+      "cited": [
+        "acceptable-use-policy#19"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 2,
+        "bm25": null,
+        "semantic": 1,
+        "hybrid": 2,
+        "rerank": 2
+      },
+      "record": {
+        "question": "Am I allowed to use a thumb stick or portable hard disk with my company computer?",
+        "rewritten": "Can I use a thumb drive or portable hard disk with my company computer?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -2.7368550300598145,
+        "s_rew": -5.440985679626465,
+        "chosen": "original"
+      },
+      "seconds": 1.8304622498108074
+    },
+    "q12": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "Will someone who started a few weeks before the annual review cycle get a performance rating?",
+      "expected": "No. Anyone with less than 3 months of tenure at the start of the cycle (for FY26, hired on or after October 13, 2025) is marked Too New to Rate and gets no formal assessment. Their manager should still hold a check-in conversation with them.",
+      "outcome": "answer",
+      "answer": "Yes—employees who were hired before October 13 2025 receive a Performance and Growth Potential assessment and are eligible for the Annual Compensation Review; hires after that date are considered “Too New to Rate” and do not get a rating in that cycle [2].",
+      "cited": [
+        "talent-assessment#46"
+      ],
+      "cited_right_section": false,
+      "ranks": {
+        "full pipeline": null,
+        "bm25": null,
+        "semantic": null,
+        "hybrid": null,
+        "rerank": null
+      },
+      "record": {
+        "question": "Will someone who started a few weeks before the annual review cycle get a performance rating?",
+        "rewritten": "Will an employee who began a few weeks before the annual review cycle receive a performance rating?",
+        "same_meaning": true,
+        "meaning_probability": 0.94,
+        "path": "A2",
+        "s_orig": -0.07308916747570038,
+        "s_rew": 0.11005044728517532,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.9836570421466604
+    },
+    "q03": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "What should I do right away if my work phone or laptop goes missing?",
+      "expected": "Email panic@gitlab.com right away so the security and production teams can respond immediately. If the laptop was stolen, GitLab may ask for documentation such as a police report.",
+      "outcome": "answer",
+      "answer": "If a work phone, laptop, or any device containing credentials is lost or stolen, you should immediately email panic@gitlab.com so the production and security teams can respond right away [1]. GitLab may later ask for theft documentation or a police report for a stolen laptop [1], and you’ll need to open a Policy Exception Request if you must use a non‑company device temporarily [2].",
+      "cited": [
+        "acceptable-use-policy#21",
+        "acceptable-use-policy#17"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 1,
+        "semantic": 2,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "What should I do right away if my work phone or laptop goes missing?",
+        "rewritten": "What immediate steps should I take if my work phone or laptop is lost or stolen?",
+        "same_meaning": true,
+        "meaning_probability": 0.93,
+        "path": "A2",
+        "s_orig": 1.764853835105896,
+        "s_rew": 2.6407954692840576,
+        "chosen": "rewritten"
+      },
+      "seconds": 2.0791784999892116
+    },
+    "q15": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "What disciplinary consequence applies to someone who gets back at a coworker for complaining about them?",
+      "expected": "Retaliation counts as a major infraction (Level 3), and the outcome is termination of employment.",
+      "outcome": "answer",
+      "answer": "Retaliation is classified as a Level 3 infraction, which results in termination of employment[1].",
+      "cited": [
+        "anti-harassment#19"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": null,
+        "semantic": 1,
+        "hybrid": 2,
+        "rerank": 1
+      },
+      "record": {
+        "question": "What disciplinary consequence applies to someone who gets back at a coworker for complaining about them?",
+        "rewritten": "What disciplinary action is applicable for an employee who retaliates against a coworker for making a complaint?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -1.349027395248413,
+        "s_rew": 2.6168670654296875,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.9799287500791252
+    },
+    "q04": {
+      "group": "answerable",
+      "type": "direct",
+      "question": "How long do I need to have been with the company before I can have colleagues give input on my performance through the multi-source review process?",
+      "expected": "You need at least 6 months of tenure. The process is usually timed before the mid-year and end-of-year check-ins.",
+      "outcome": "answer",
+      "answer": "You must have been with GitLab for at least 6 months before you’re eligible to receive 360‑feedback from colleagues [1].",
+      "cited": [
+        "360-feedback#10"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": null,
+        "semantic": 1,
+        "hybrid": 3,
+        "rerank": 1
+      },
+      "record": {
+        "question": "How long do I need to have been with the company before I can have colleagues give input on my performance through the multi-source review process?",
+        "rewritten": "What is the minimum tenure required before a multi‑source performance review can be conducted?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -0.015986919403076172,
+        "s_rew": -1.0526658296585083,
+        "chosen": "original"
+      },
+      "seconds": 1.8415634999983013
+    },
+    "q20": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "can i put remote desktop software on my work laptop to fix my parents computer?",
+      "expected": "Generally no. High-risk remote administration tools such as TeamViewer and AnyDesk are prohibited on GitLab computing assets, because attackers commonly use them.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 3,
+        "semantic": null,
+        "hybrid": 2,
+        "rerank": 1
+      },
+      "record": {
+        "question": "can i put remote desktop software on my work laptop to fix my parents computer?",
+        "rewritten": "Can I install remote desktop software on my work laptop to help my parents’ computer?",
+        "same_meaning": true,
+        "meaning_probability": 0.94,
+        "path": "A2",
+        "s_orig": -10.118978500366211,
+        "s_rew": -10.206721305847168,
+        "chosen": "original"
+      },
+      "seconds": 2.8574020001105964
+    },
+    "q23": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "got the internal job!! how long before i actually move over?",
+      "expected": "The two managers agree a transfer plan. Up to 4 weeks is usually reasonable, and the agreed date goes in your offer letter. Delays should be avoided, and a later date needs both managers to agree.",
+      "outcome": "answer",
+      "answer": "Internal transfers are expected to happen quickly—most teams aim for a start date within about four weeks of the offer, though the exact timing is set by the current and new managers and should reflect what works best for the company, the projects and payroll alignment [5].",
+      "cited": [
+        "promotions-transfers#38"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 5,
+        "bm25": null,
+        "semantic": null,
+        "hybrid": null,
+        "rerank": 5
+      },
+      "record": {
+        "question": "got the internal job!! how long before i actually move over?",
+        "rewritten": "What is the expected timeline for my transition to the new internal position?",
+        "same_meaning": true,
+        "meaning_probability": 0.94,
+        "path": "A2",
+        "s_orig": -3.8953027725219727,
+        "s_rew": -4.104051113128662,
+        "chosen": "original"
+      },
+      "seconds": 1.8417853759601712
+    },
+    "q29": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "whats a good mix of praise vs criticism when giving someone feedback",
+      "expected": "The recommended ratio is about 4 positive comments for every constructive one.",
+      "outcome": "answer",
+      "answer": "A recommended mix is roughly four pieces of positive (praise) feedback for every one piece of constructive (critical) feedback [2].",
+      "cited": [
+        "guidance-on-feedback#8"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 2,
+        "bm25": null,
+        "semantic": 1,
+        "hybrid": 2,
+        "rerank": 2
+      },
+      "record": {
+        "question": "whats a good mix of praise vs criticism when giving someone feedback",
+        "rewritten": "What is an appropriate balance of praise and criticism when providing feedback?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -0.434667706489563,
+        "s_rew": -1.4657855033874512,
+        "chosen": "original"
+      },
+      "seconds": 2.7513093758607283
+    },
+    "q22": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "do i have to tell my boss before i apply for a job on another team?",
+      "expected": "Yes. Before you formally apply, you must talk to your current manager or your People Business Partner. Casual conversations about the role don't require telling your manager, and if you're uneasy about telling them, go to your PBP.",
+      "outcome": "answer",
+      "answer": "Yes—you are required to speak with your current manager (or your People Business Partner) before submitting an internal application for a role on another team [3]. While you don’t need formal permission, the policy mandates that internal applicants inform their manager prior to applying.",
+      "cited": [
+        "promotions-transfers#31"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": null,
+        "semantic": 3,
+        "hybrid": null,
+        "rerank": 1
+      },
+      "record": {
+        "question": "do i have to tell my boss before i apply for a job on another team?",
+        "rewritten": "Do I need to inform my supervisor before applying for a position on another team?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": 0.01014035940170288,
+        "s_rew": 1.4831302165985107,
+        "chosen": "rewritten"
+      },
+      "seconds": 2.0824727909639478
+    },
+    "q30": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "someone keeps being super rude in slack threads, who do i go to",
+      "expected": "Raise it with that person's manager. If you prefer, email Team Member Relations (teammemberrelations@gitlab.com) directly.",
+      "outcome": "answer",
+      "answer": "You should report the behavior to People Operations — submit a Compass request so they can open a private Slack channel with your People Business Partner, People Operations team, Team Member Relations, your manager and (if needed) the security team [3].",
+      "cited": [
+        "anti-harassment#14"
+      ],
+      "cited_right_section": false,
+      "ranks": {
+        "full pipeline": null,
+        "bm25": null,
+        "semantic": null,
+        "hybrid": null,
+        "rerank": null
+      },
+      "record": {
+        "question": "someone keeps being super rude in slack threads, who do i go to",
+        "rewritten": "Who should I approach about a coworker who is consistently rude in Slack threads?",
+        "same_meaning": true,
+        "meaning_probability": 0.95,
+        "path": "A2",
+        "s_orig": -6.946015357971191,
+        "s_rew": -8.720063209533691,
+        "chosen": "original"
+      },
+      "seconds": 2.4218133750837296
+    },
+    "q26": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "can i expense my visa for the company summit?",
+      "expected": "Yes, for approved company events: the visa fee, visa photos, a lawyer's help, postage and the 30% ruling application. Only one attempt is covered. Relocation costs and visas for work authorization can't be expensed.",
+      "outcome": "answer",
+      "answer": "Yes—you may expense the cost of a visa (and related fees such as pictures, lawyer, postage, or the 30 % ruling) when it’s for an approved GitLab/company event like a summit, but only for one visa attempt and only the items listed in the policy [1].",
+      "cited": [
+        "visas#6"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "can i expense my visa for the company summit?",
+        "rewritten": "Is it permissible to claim a visa expense for the company summit?",
+        "same_meaning": true,
+        "meaning_probability": 0.97,
+        "path": "A2",
+        "s_orig": 1.5090079307556152,
+        "s_rew": -4.133635520935059,
+        "chosen": "original"
+      },
+      "seconds": 1.9171831249259412
+    },
+    "q27": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "oops i called my coworker the wrong pronoun in a meeting, what now",
+      "expected": "Correct yourself briefly and move on, without over-apologizing. If you only notice later, a short private apology with a promise to be more careful is fine.",
+      "outcome": "answer",
+      "answer": "If you use the wrong pronoun, briefly correct yourself, apologize, and move on without making a big deal of it [1][2]. If you notice the mistake later, you can send a short follow‑up (“I realized I used the wrong pronoun earlier—sorry, I’ll be more mindful”) [1].",
+      "cited": [
+        "pronouns#10",
+        "orientation-identity#34"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 1,
+        "semantic": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "oops i called my coworker the wrong pronoun in a meeting, what now",
+        "rewritten": "I mistakenly used the wrong pronoun for a coworker during a meeting. What should I do?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -0.41673773527145386,
+        "s_rew": 3.871446132659912,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.8248924171784893
+    },
+    "q19": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "thinking of moving somewhere cheaper, would my salary drop?",
+      "expected": "Possibly. If the country or location factor changes, pay is adjusted to keep you at the same position in the new range, so moving to a lower location factor usually means a decrease. If both stay the same, pay doesn't change.",
+      "outcome": "answer",
+      "answer": "Yes. GitLab adjusts compensation to the local market when you relocate, so moving to a lower‑paid (lower location‑factor) country can result in a salary decrease [1][3][5].",
+      "cited": [
+        "relocation#11",
+        "relocation#20",
+        "relocation#13"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 3,
+        "bm25": null,
+        "semantic": 4,
+        "hybrid": 1,
+        "rerank": 5
+      },
+      "record": {
+        "question": "thinking of moving somewhere cheaper, would my salary drop?",
+        "rewritten": "Will my salary be reduced if I relocate to a lower cost‑of‑living area?",
+        "same_meaning": true,
+        "meaning_probability": 0.95,
+        "path": "A2",
+        "s_orig": -8.079849243164062,
+        "s_rew": -4.274240493774414,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.5657830419950187
+    },
+    "q24": {
+      "group": "answerable",
+      "type": "informal",
+      "question": "my manager wants to end my trial period early, is that a thing?",
+      "expected": "It's possible but not guaranteed. Your manager has to escalate the request by email to their manager and to the People Business Partner/Team Member Relations Specialist. They review risk, performance and the reason, sometimes with Legal. Don't expect approval.",
+      "outcome": "answer",
+      "answer": "Yes – an early end to a probation (trial) period can be requested, but it must be escalated by the manager to a skip‑level and the People Business Partner/Team Member Relations Specialist for review of risk, performance and reason, and there is no guarantee it will be approved [1].",
+      "cited": [
+        "contracts-probation-periods#14"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": 5,
+        "semantic": 1,
+        "hybrid": 1,
+        "rerank": 1
+      },
+      "record": {
+        "question": "my manager wants to end my trial period early, is that a thing?",
+        "rewritten": "Can my manager terminate my probationary period early?",
+        "same_meaning": true,
+        "meaning_probability": 0.92,
+        "path": "A2",
+        "s_orig": -1.1381479501724243,
+        "s_rew": 3.9406588077545166,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.7662514579715207
+    },
+    "q36": {
+      "group": "answerable",
+      "type": "multi",
+      "question": "I've been here about six months and want to move to the Netherlands. Am I eligible, and will GitLab help with my visa?",
+      "expected": "Not yet. Relocation needs one year of tenure. The Netherlands is the only country where GitLab sponsors a move, and you must also not be on a PIP and meet the Dutch salary requirement. The one-year rule may be waived for people in unsafe environments.",
+      "outcome": "answer",
+      "answer": "You are not eligible under the standard policy because a minimum one‑year tenure is required for a long‑term relocation, and you have only six months at GitLab [3][4]. GitLab does sponsor relocations to the Netherlands and can help with Dutch work‑permit applications once you meet the tenure and right‑to‑work requirements [1][4]. However, the one‑year requirement may be waived if you belong to an under‑represented group that is unsafe or mistreated in your current country, or if violence makes your environment unsafe [2].",
+      "cited": [
+        "relocation#15",
+        "visas#17",
+        "relocation#14",
+        "visas#10"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 2,
+        "bm25": null,
+        "semantic": 5,
+        "hybrid": null,
+        "rerank": 2
+      },
+      "record": {
+        "question": "I've been here about six months and want to move to the Netherlands. Am I eligible, and will GitLab help with my visa?",
+        "rewritten": "I have been employed for six months and would like to relocate to the Netherlands; am I eligible and will the company assist with my visa?",
+        "same_meaning": true,
+        "meaning_probability": 0.97,
+        "path": "A2",
+        "s_orig": 4.952247142791748,
+        "s_rew": 3.8919029235839844,
+        "chosen": "original"
+      },
+      "seconds": 1.8982466249726713
+    },
+    "q40": {
+      "group": "answerable",
+      "type": "multi",
+      "question": "Could I relocate permanently to Brazil and keep my GitLab job?",
+      "expected": "Not based on these pages. Relocation is only allowed to countries where GitLab has an entity with no hiring restrictions, and Brazil isn't on the list of GitLab entities.",
+      "outcome": "answer",
+      "answer": "You can only relocate permanently to a country where GitLab already has an open‑hiring entity and no hiring restrictions, you have at least one year of tenure, and you already hold the right‑to‑work documentation for that country; GitLab does not provide sponsorship or immigration assistance for any location except the Netherlands [1][3][5]. If Brazil meets the “entity‑open for hiring” and “no hiring‑restriction” criteria and you can prove eligibility to work there, the move could be approved, otherwise it would be denied [1][5].",
+      "cited": [
+        "relocation#10",
+        "relocation#14",
+        "relocation#15"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": null,
+        "semantic": 2,
+        "hybrid": 4,
+        "rerank": 1
+      },
+      "record": {
+        "question": "Could I relocate permanently to Brazil and keep my GitLab job?",
+        "rewritten": "Can I relocate permanently to Brazil while maintaining my current GitLab employment?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": 2.7343385219573975,
+        "s_rew": 2.6001882553100586,
+        "chosen": "original"
+      },
+      "seconds": 2.3347071247408167
+    },
+    "q38": {
+      "group": "answerable",
+      "type": "multi",
+      "question": "I got promoted halfway through the year. How will that affect my annual rating, and what raise should I expect?",
+      "expected": "You're rated against your new level and peers, starting from Box 4 and calibrated up or down based on your whole year. The promotion raise is typically 5% to 10% of cash compensation, and more than 10% needs extra justification.",
+      "outcome": "answer",
+      "answer": "A promotion that occurs mid‑year means your FY26 Talent Assessment rating will start from the Box 4 baseline for promoted employees and then be calibrated up or down based on the totality of your performance—including how well you performed before the promotion, how quickly you’ve adjusted to the new scope, and any early‑year achievements or challenges [2]. For compensation, GitLab typically recommends a 5 %–10 % cash‑salary increase for a promotion (with equity added separately), but the exact raise will also depend on factors such as the timing of the promotion, your current band placement, location, prior increases, and the company’s budget [1][3].",
+      "cited": [
+        "promotions-transfers#5",
+        "talent-assessment#50",
+        "talent-assessment#64"
+      ],
+      "cited_right_section": true,
+      "ranks": {
+        "full pipeline": 1,
+        "bm25": null,
+        "semantic": 2,
+        "hybrid": 3,
+        "rerank": 1
+      },
+      "record": {
+        "question": "I got promoted halfway through the year. How will that affect my annual rating, and what raise should I expect?",
+        "rewritten": "How does a mid‑year promotion impact my annual performance rating and expected salary increase?",
+        "same_meaning": true,
+        "meaning_probability": 0.96,
+        "path": "A2",
+        "s_orig": -1.589501976966858,
+        "s_rew": -1.3697423934936523,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.951227291021496
+    },
+    "q43": {
+      "group": "unanswerable",
+      "type": "unanswerable",
+      "question": "What exact salary do I need to earn to qualify for the Dutch highly skilled migrant permit?",
+      "expected": "Not covered. The pages mention an age-dependent minimum salary and link to the IND, but give no figure.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {},
+      "record": {
+        "question": "What exact salary do I need to earn to qualify for the Dutch highly skilled migrant permit?",
+        "rewritten": "What salary threshold is required to qualify for the Dutch highly skilled migrant permit?",
+        "same_meaning": true,
+        "meaning_probability": 0.9,
+        "path": "A2",
+        "s_orig": 4.746430397033691,
+        "s_rew": 5.278057098388672,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.8708255421370268
+    },
+    "q41": {
+      "group": "unanswerable",
+      "type": "unanswerable",
+      "question": "What's the maximum amount my manager can spend on a retirement gift for me?",
+      "expected": "Not covered. The pages say managers can give a gift within the travel and expense policy limits, but don't state an amount.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {},
+      "record": {
+        "question": "What's the maximum amount my manager can spend on a retirement gift for me?",
+        "rewritten": "What is the maximum allowable expense for a retirement gift that a manager may allocate for an employee?",
+        "same_meaning": true,
+        "meaning_probability": 0.95,
+        "path": "A2",
+        "s_orig": -7.400753498077393,
+        "s_rew": -5.97235107421875,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.7415177080547437
+    },
+    "q44": {
+      "group": "unanswerable",
+      "type": "unanswerable",
+      "question": "How many weeks of paid parental leave can I take?",
+      "expected": "Not covered. The pages mention new-parent swag and parental leave only in passing, with no leave length.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {},
+      "record": {
+        "question": "How many weeks of paid parental leave can I take?",
+        "rewritten": "What is the duration of paid parental leave available to me?",
+        "same_meaning": true,
+        "meaning_probability": 0.95,
+        "path": "A2",
+        "s_orig": -7.137966632843018,
+        "s_rew": -8.897916793823242,
+        "chosen": "original"
+      },
+      "seconds": 1.5284409171435982
+    },
+    "q49": {
+      "group": "unanswerable",
+      "type": "unanswerable",
+      "question": "Does the company reimburse my home internet bill?",
+      "expected": "Not covered anywhere in these pages.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {},
+      "record": {
+        "question": "Does the company reimburse my home internet bill?",
+        "rewritten": "Is home internet expense reimbursed by the company?",
+        "same_meaning": true,
+        "meaning_probability": 0.98,
+        "path": "A2",
+        "s_orig": -8.56816291809082,
+        "s_rew": -5.785334587097168,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.8759722908725962
+    },
+    "q42": {
+      "group": "unanswerable",
+      "type": "unanswerable",
+      "question": "How many days of paid leave do I get if a natural disaster hits where I live?",
+      "expected": "Not covered. The incident response page points to the general time off policy but gives no number of days.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {},
+      "record": {
+        "question": "How many days of paid leave do I get if a natural disaster hits where I live?",
+        "rewritten": "How many days of paid leave are available for employees when a natural disaster occurs in their area?",
+        "same_meaning": true,
+        "meaning_probability": 0.93,
+        "path": "A2",
+        "s_orig": -5.99198579788208,
+        "s_rew": -7.510614395141602,
+        "chosen": "original"
+      },
+      "seconds": 1.4415935829747468
+    },
+    "q46": {
+      "group": "unanswerable",
+      "type": "unanswerable",
+      "question": "How much is the bonus for covering a manager role temporarily?",
+      "expected": "Not covered. The promotions page says managers should submit an interim bonus request, but the amount and calculation are on a page not included here.",
+      "outcome": "refuse",
+      "answer": "I don't know based on the handbook.",
+      "cited": [],
+      "cited_right_section": false,
+      "ranks": {},
+      "record": {
+        "question": "How much is the bonus for covering a manager role temporarily?",
+        "rewritten": "What is the bonus for temporarily covering a manager role?",
+        "same_meaning": true,
+        "meaning_probability": 0.97,
+        "path": "A2",
+        "s_orig": -5.143383979797363,
+        "s_rew": -0.8590809106826782,
+        "chosen": "rewritten"
+      },
+      "seconds": 1.4180027499096468
+    }
+  }
+}

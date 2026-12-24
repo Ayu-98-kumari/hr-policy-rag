@@ -1,17 +1,17 @@
-# The look of the page: a light, corporate theme with a navy sidebar
+# The look of the page: a dark navy theme
 
 [theme]
-base = "light"
-primaryColor = "#2457D6"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F2F5FB"
-textColor = "#111C33"
-linkColor = "#2457D6"
-borderColor = "#D3DBEA"
+base = "dark"
+primaryColor = "#4C82F7"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#17233E"
+textColor = "#EDF2FC"
+linkColor = "#8DB5FF"
+borderColor = "#263453"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
 codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap, monospace"
-codeTextColor = "#1D3F94"
-codeBackgroundColor = "#E9EFFC"
+codeTextColor = "#A9C6FF"
+codeBackgroundColor = "#1C2947"
 baseRadius = "0.4rem"
 
 # The sidebar has its own colours

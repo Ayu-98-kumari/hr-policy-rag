@@ -10,7 +10,6 @@ __pycache__/
 # data the live app doesn't need
 data/raw/
 data/processed/pages.jsonl
-data/eval/
 
 # one-time tests and personal files
 test_groq.py

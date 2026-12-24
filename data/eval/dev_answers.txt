@@ -1,0 +1,143 @@
+q13 (answerable, score 6.38)
+QUESTION: If only a few people on my team fill out the engagement survey, can our manager still see the team's scores?
+EXPECTED: No. To protect confidentiality, a manager can only view quantitative results if more than 5 people respond.
+CHATBOT:  Managers can only view quantitative team results when at least five of their direct reports have completed the survey; if fewer than five team members respond, the manager will not see the team’s scores【1†L1-L4】【2†L1-L3】.
+CITED:    -
+
+q05 (answerable, score 6.32)
+QUESTION: How far in advance should I begin the paperwork if I want to move permanently to a different country?
+EXPECTED: Start no later than 3 months before your ideal move date. For a move within the same country, start at least 30 days before.
+CHATBOT:  You should start the relocation paperwork no later than **three months** before your intended move to a different country [1].
+CITED:    relocation#16
+
+q06 (answerable, score 6.13)
+QUESTION: If I already have a work permit through my current job, will GitLab help move it over so I can work for them?
+EXPECTED: No. GitLab does not offer any support to transfer an existing work permit. Apart from its internal Netherlands process and support for highly skilled candidates in certain countries, it does not sponsor work visas.
+CHATBOT:  GitLab does not sponsor or transfer an existing work permit for you – it will only provide the employment agreement and any company information you need to apply for a new authorization yourself. For EU Blue Card candidates, GitLab will not assist with the application, fees, or adjust compensation to meet salary thresholds, and your employment is contingent on you securing the permit before you start [1][3]. The same applies to other visas (e.g., India Employment Visa [4] or US TN Visa [5]), where GitLab only supplies documentation and does not handle the visa transfer.
+CITED:    visas#27, visas#28, visas#31, visas#40
+
+q34 (answerable, score 3.20)
+QUESTION: If I move to the Netherlands, is there a tax perk for people coming from abroad, and how long does it last?
+EXPECTED: Yes. Under the 30% ruling, eligible highly skilled migrants receive 30% of their employment income tax-free for five years. You must meet conditions such as being recruited from abroad and a minimum salary, and the tax authority's decision can take up to four months.
+CHATBOT:  Yes – GitLab can help you obtain the Dutch 30 % ruling, a tax advantage that lets highly‑skilled migrants receive 30 % of their employment income tax‑free (e.g., €18 k of a €60 k salary) and also exempts savings from Dutch income tax [1]. The ruling is granted for up to five years [1][4].
+CITED:    visas#12, visas#14
+
+q10 (answerable, score 2.97)
+QUESTION: What pay bump is typical when someone moves up a level in their role?
+EXPECTED: Total Rewards typically recommends a 5% to 10% increase in cash compensation. Anything above 10% needs extra justification to Total Rewards and the executive approver.
+CHATBOT:  A typical promotion to the next level includes a cash‑compensation increase of about 5 %–10 % (generally placing the salary between the minimum and median of the new range) with a fixed equity award for the new level【1】.
+CITED:    -
+
+q25 (answerable, score 0.89)
+QUESTION: if i transfer to another country do i gotta redo the whole new-hire probation thing
+EXPECTED: No. If your service with GitLab is uninterrupted and you already passed the probation period for your original location or contract, you don't go through it again.
+CHATBOT:  No. If you have uninterrupted service with GitLab and have already completed the probationary period for your original location or contract, you do **not** need to undergo a new probation period after relocating to a different country [1][2].
+CITED:    contracts-probation-periods#13, relocation#25
+
+q45 (partial, score -1.18)
+QUESTION: Is there a deadline for me to submit feedback when a colleague asks me to review them?
+EXPECTED: Not covered. Reviewers are asked to respond within the timeframe the manager sets, but no standard deadline is given.
+CHATBOT:  There is no fixed deadline for an individual reviewer to submit a 360‑feedback response; you should let the requestor know if you don’t have meaningful input or lack bandwidth, and focus on providing helpful feedback for the questions you can answer [1]. (Managers, however, are expected to share the aggregated results within 48 hours after the feedback cycle closes [5].)
+CITED:    360-feedback#12, 360-feedback#17
+
+q21 (answerable, score -1.25)
+QUESTION: is it ok to set up auto forward from my work emials to my personal gmail
+EXPECTED: No. Automatic forwarding from your work account is prohibited, and so is forwarding confidential business emails or documents to personal addresses.
+CHATBOT:  No — forwarding work emails (especially confidential ones) to a personal external address is prohibited, and automated forwarding from a team‑member account is also not allowed [1].
+CITED:    acceptable-use-policy#14
+
+q18 (answerable, score -1.74)
+QUESTION: how long can i work from abroad wihtout needing to tell anyone
+EXPECTED: You always need manager approval to work outside your primary location, however short the stay. You can spend at most 183 days a year outside it. Staying longer counts as a long-term relocation, which needs its own application.
+CHATBOT:  You may be abroad for up to 183 days in a calendar year, but you must still notify your manager and People Operations and obtain approval — GitLab requires all team members to communicate and get manager sign‑off before working outside their primary location, regardless of duration【2†L1-L5】【4†L1-L5】.
+CITED:    -
+
+q16 (answerable, score -1.82)
+QUESTION: do we get the day off on our bday?
+EXPECTED: There's no extra day off, but GitLab encourages you to take a vacation day under the normal PTO policy. If your birthday falls on a weekend, take the Friday before or the Monday after.
+CHATBOT:  Yes—GitLab encourages you to use a vacation day for your birthday in line with the Paid Time Off policy, and if the birthday falls on a weekend you should take an alternate weekday (e.g., the preceding Friday or following Monday) [1].
+CITED:    celebrations#5
+
+q39 (answerable, score -2.36)
+QUESTION: Can I use my company laptop and work account for an unrelated hobby project I do on weekends?
+EXPECTED: Mostly no. Company assets allow only limited personal use, and you can't use GitLab equipment, systems or time for outside activities. If an approved activity uses your GitLab account, keep it in a separate personal project.
+CHATBOT:  No. GitLab’s Acceptable Use Policy allows only limited personal use of GitLab‑managed assets, and team members may not use company equipment, accounts, or IT systems (such as laptops, email, or GitLab.com) for outside activities, even if the work is unrelated to GitLab’s business [3]. Use a personal device that meets the BYOD requirements instead.
+CITED:    contracts-probation-periods#19
+
+q32 (answerable, score -2.48)
+QUESTION: I work in Britain and I'm not happy with how the investigation into my complaint about a colleague ended. Can I challenge it, and is there a deadline?
+EXPECTED: Yes, you can appeal if you can show that some aspect of the investigation materially affected the outcome. You must appeal within 10 working days of receiving the outcome. The independent appeal chair's decision is final.
+CHATBOT:  Yes—you can appeal the investigation’s outcome. If you are dissatisfied, you may request an appeal (showing how a specific aspect of the investigation materially affected the result) and must submit the appeal within 10 working days of receiving the decision [2]. The People Business Partner will arrange a meeting with an independent appeal chair, whose decision will be final.
+CITED:    anti-harassment#29
+
+q48 (partial, score -3.09)
+QUESTION: How often does the company replace my laptop with a new one?
+EXPECTED: Not covered. A refresh is mentioned only for India relocations, with no general schedule.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q14 (answerable, score -4.40)
+QUESTION: If I have to get out of my area because of a natural disaster, will the company cover the cost of a ride?
+EXPECTED: Yes. GitLab reimburses ground transport (for example Uber, Lyft or a taxi) to get you to a safe location. Claim it through Navan Expense.
+CHATBOT:  Yes—GitLab reimburses ground‑transport (e.g., Uber, Lyft, Taxify, Via) for any team member who needs to leave their current location and get to a safe place, and the expense should be submitted through Navan Expense [1].
+CITED:    incident-response#2
+
+q28 (answerable, score -4.53)
+QUESTION: is the coworker feedback survey thing mandatory?
+EXPECTED: No, it's voluntary. You decide whether to request it as part of your performance conversation.
+CHATBOT:  The 360‑degree coworker feedback survey is not mandatory; it is offered to team members who have at least six months of tenure and who would benefit from multi‑perspective insights, but participation is optional [1].
+CITED:    360-feedback#10
+
+q37 (answerable, score -4.68)
+QUESTION: A flood just hit my area. What support can I get from the company, both right now and for money troubles afterwards?
+EXPECTED: GitLab reimburses ground transport to a safe place. Modern Health offers free, confidential counseling, financial and legal support for you and your dependents. For financial hardship, you can apply to the Team Member Relief Program through the GitLab Cares Portal.
+CHATBOT:  Immediately, your manager should speak with you, remind you of the flexible‑work and PTO policies, and direct you to the Employee Assistance Program (Modern Health) for counseling, financial and legal resources [1][2]. GitLab will also reimburse ground‑transport (e.g., Uber, Lyft) to get you to a safe location through Navan Expense [3]. For any subsequent financial hardship, you can apply through the Team Member Relief Program via the GitLab Cares portal, which will assess eligibility and provide assistance [1].
+CITED:    incident-response#5, incident-response#4, incident-response#2
+
+q47 (partial, score -5.91)
+QUESTION: How many shares or RSUs come with a promotion?
+EXPECTED: Not covered. The pages say promotions usually include an equity grant that needs board approval, but don't give amounts.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q08 (answerable, score -6.52)
+QUESTION: Do I need to let anyone know before I take on freelance work in my free time?
+EXPECTED: Yes. Before you start, you must disclose it in writing to your manager and get approval. Approval is refused if it creates a conflict of interest or would compromise your ability to do your job.
+CHATBOT:  Yes—you must disclose any freelance work (or other outside activities, paid or unpaid) in writing to your manager and follow any required escalation before you begin it; GitLab will not grant approval if it creates a conflict of interest or impairs your ability to perform your job【4】.
+CITED:    -
+
+q54 (unanswerable, score -8.75)
+QUESTION: is there a dress code for video calls?
+EXPECTED: Not covered.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q51 (unanswerable, score -9.14)
+QUESTION: Can I bring my dog to the office?
+EXPECTED: Not covered.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q17 (answerable, score -9.24)
+QUESTION: just had a baby 🎉 does the company send anything??
+EXPECTED: Yes. New parents get a GitLab-branded baby bundle (teething ring, socks, blanket, bib and more). The Absence Management team mails it and no action is needed. Questions go to leaves@gitlab.com.
+CHATBOT:  Yes—GitLab automatically sends a new‑parent swag bundle (including a teething ring, baby socks, a plush tag blanket, adult socks, a baby bib and a baby blanket) to celebrate the arrival of your child. The Absence Management team mails the gift on a weekly cadence, with no action required from you or your manager, though shipping times may vary by country【1】.
+CITED:    -
+
+q53 (unanswerable, score -9.44)
+QUESTION: Can I get part of my salary early if I'm short on cash this month?
+EXPECTED: Not covered.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q50 (unanswerable, score -10.69)
+QUESTION: What's the company match on my 401(k)?
+EXPECTED: Not covered. These pages don't discuss retirement plan matching.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q52 (unanswerable, score -11.04)
+QUESTION: does our health insurance cover braces for my kid?
+EXPECTED: Not covered.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -

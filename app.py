@@ -1,9 +1,10 @@
 # app.py
-# The HR policy chatbot (Streamlit). Two pages: Chat and About.
+# The HR policy chatbot (Streamlit). Three pages: Chat, Results and About.
 # The answers come from search_modes.py. The pipeline itself is not changed.
 
 # ----- Section 1: Imports -----
 import streamlit as st   # builds the web pages
+from results_page import results_page   # NEW: the Results page (results_page.py)
 
 # Page settings: must be the first Streamlit command
 st.set_page_config(page_title="HR Policy Chatbot", page_icon=":material/policy:", layout="wide")
@@ -54,7 +55,7 @@ LOGO_ICON = """<svg xmlns="http://www.w3.org/2000/svg" width="38" height="44" vi
 STYLE = """<style>
 .stMainBlockContainer {max-width: 1000px; padding-top: 5rem;}
 [data-testid="stBottomBlockContainer"] {max-width: 1000px;}
-[data-testid="stSidebar"] {background: linear-gradient(180deg, #0F1B33 0%, #14274D 100%);}
+[data-testid="stSidebar"] {background: linear-gradient(180deg, #0D1629 0%, #14274D 100%);}
 
 /* The "Search type" title: bigger and bolder than its options */
 [data-testid="stSidebar"] [data-testid="stRadio"] > label p {font-size: 1.15rem; font-weight: 700;}
@@ -74,13 +75,13 @@ STYLE = """<style>
 
 /* The topic cards */
 [class*="st-key-topic_"] {
-    background: white; border: 1px solid #D9E1F0; border-radius: 12px; padding: 1.2rem 1.3rem .9rem;
-    box-shadow: 0 1px 3px rgba(15,27,51,.07); transition: box-shadow .15s, border-color .15s;
+    background: #131D33; border: 1px solid #263453; border-radius: 12px; padding: 1.2rem 1.3rem .9rem;
+    transition: box-shadow .15s, border-color .15s;
 }
-[class*="st-key-topic_"]:hover {border-color: #2457D6; box-shadow: 0 6px 18px rgba(36,87,214,.14);}
+[class*="st-key-topic_"]:hover {border-color: #4C82F7; box-shadow: 0 6px 20px rgba(76,130,247,.2);}
 [class*="st-key-topic_"] button {text-align: left; justify-content: flex-start; padding: 0;}
-[class*="st-key-topic_"] button p {color: #44516D; font-size: 15px;}
-[class*="st-key-topic_"] button:hover p {color: #2457D6;}
+[class*="st-key-topic_"] button p {color: #A3B1CD; font-size: 15px;}
+[class*="st-key-topic_"] button:hover p {color: #8DB5FF;}
 
 /* The visitor's messages: a blue bubble on the right */
 [class*="st-key-user_"] [data-testid="stChatMessage"] {
@@ -90,10 +91,10 @@ STYLE = """<style>
 [class*="st-key-user_"] [data-testid="stChatMessage"] > div:first-child {display: none;}
 [class*="st-key-user_"] p {color: white;}
 
-/* The chatbot's messages: a white card on the left */
+/* The chatbot's messages: a dark card on the left */
 [class*="st-key-bot_"] [data-testid="stChatMessage"] {
-    background: white; border: 1px solid #D9E1F0; border-radius: 4px 14px 14px 14px;
-    padding: 1.1rem 1.25rem; box-shadow: 0 1px 4px rgba(15,27,51,.06);
+    background: #131D33; border: 1px solid #263453; border-radius: 4px 14px 14px 14px;
+    padding: 1.1rem 1.25rem;
 }
 </style>"""
 
@@ -356,12 +357,12 @@ def chat_page():
 DIAGRAM = """
 digraph {
     bgcolor="transparent"; nodesep=0.35; ranksep=0.35;
-    node [shape=box, style="filled", fillcolor="#F2F5FB", color="#2457D6",
-          fontname="Inter, Arial", fontsize=13, fontcolor="#111C33", margin="0.2,0.12"];
-    edge [color="#5B6B8C", arrowsize=0.7, fontname="Inter, Arial", fontsize=11,
-          fontcolor="#44516D"];
+    node [shape=box, style="filled", fillcolor="#17233E", color="#4C82F7",
+          fontname="Inter, Arial", fontsize=13, fontcolor="#EDF2FC", margin="0.2,0.12"];
+    edge [color="#7F92BA", arrowsize=0.7, fontname="Inter, Arial", fontsize=11,
+          fontcolor="#A3B1CD"];
 
-    question [label="Your question", fillcolor="#0F1B33", fontcolor="white", color="#0F1B33"];
+    question [label="Your question", fillcolor="#2457D6", fontcolor="white", color="#4C82F7"];
     rewrite  [label="1. Reword it in HR terms\\nLLM"];
     check    [label="2. Same meaning?\\nJev"];
     bm25     [label="3. Search by words\\nBM25"];
@@ -369,9 +370,9 @@ digraph {
     combine  [label="Combine both lists\\nReciprocal Rank Fusion"];
     rerank   [label="4. Pick the 5 best pieces\\nreranker"];
     decide   [label="5. Enough evidence?", fillcolor="#2457D6", fontcolor="white"];
-    answer   [label="Answer\\nwith sources", fillcolor="white"];
-    clarify  [label="Did you\\nmean...?", fillcolor="white"];
-    refuse   [label="I don't\\nknow", fillcolor="white"];
+    answer   [label="Answer\\nwith sources", fillcolor="#0B1220"];
+    clarify  [label="Did you\\nmean...?", fillcolor="#0B1220"];
+    refuse   [label="I don't\\nknow", fillcolor="#0B1220"];
 
     question -> rewrite -> check;
     check -> bm25; check -> semantic;
@@ -408,9 +409,10 @@ def about_page():
         "that text. If not, the chatbot says so instead of guessing."
     )
 
-    st.info("Work in progress: the chatbot is still being evaluated, so check the source before "
-            "relying on an answer. It is a student project, not an official GitLab tool.",
-            icon=":material/science:")
+    # CHANGED: the evaluation is finished
+    st.info("In the final test, the chatbot answered 19 of 24 questions correctly, so it can be "
+            "wrong. Check the source before relying on an answer. It is a student project, not "
+            "an official GitLab tool.", icon=":material/science:")
 
 
 # ----- Section 9: The menu and the styling -----
@@ -418,6 +420,7 @@ st.html(STYLE)
 st.logo(LOGO, size="large", icon_image=LOGO_ICON)
 page = st.navigation([
     st.Page(chat_page, title="Chat", icon=":material/chat:", default=True),
+    st.Page(results_page, title="Results", icon=":material/bar_chart:", url_path="results"),  # NEW
     st.Page(about_page, title="About", icon=":material/info:", url_path="about"),
 ])
 page.run()

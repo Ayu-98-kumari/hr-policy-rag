@@ -1,0 +1,179 @@
+q33 (answerable, answer)
+QUESTION: I'm based in Belgium. If a bullying issue can't be sorted out internally, who else can I turn to?
+EXPECTED: You can contact Mensura, an external health and safety service, and ask for an informal or formal psychosocial intervention. Their advisor investigates and reports to you and the People Business Partner with a recommendation.
+CHATBOT:  If the matter cannot be resolved internally, you may contact the external health‑and‑safety service Mensura, which handles informal or formal psychosocial interventions for bullying, harassment or sexual harassment complaints in Belgium [1].
+CITED:    anti-harassment#23
+
+q35 (answerable, answer)
+QUESTION: My contract in the Netherlands is temporary. What usually happens when the first year is up?
+EXPECTED: GitLab starts with one 12-month fixed-term contract. If you're in good standing, you then get an indefinite agreement from your second year. Your manager must tell you at least 1 month before the end, and nobody can have more than three fixed-term contracts in a row.
+CHATBOT:  After a 12‑month fixed‑term contract in the Netherlands, GitLab normally offers an indefinite (permanent) agreement for the second year if the team member is in good standing [3]; the best‑practice approach is to issue one 1‑year fixed‑term contract before moving to an indefinite contract [2]. If performance concerns arise, the manager may discuss alternatives with the Team Member Relations Team, which could lead to another fixed‑term extension or termination [3].
+CITED:    contracts-probation-periods#34, contracts-probation-periods#30
+
+q31 (answerable, answer)
+QUESTION: I'm leaving my German employment contract to move to another GitLab country. Can I just e-sign my termination papers?
+EXPECTED: No. Germany still requires a wet-ink signature on termination documents, so your resignation letter or Mutual Termination Agreement must be physically signed by an authorised signatory and mailed. Postage can be reimbursed.
+CHATBOT:  No. In Germany a resignation letter or Mutual Termination Agreement must be signed with wet‑ink by an authorised GitLab signatory for the German entity; e‑signatures are not sufficient [2].
+CITED:    relocation#36
+
+q01 (answerable, answer)
+QUESTION: What do I get from the company when I hit five years of service?
+EXPECTED: At your five-year anniversary you can choose a GitLab-branded computer backpack. You don't have to do anything: the vendor emails you a redemption link on the day.
+CHATBOT:  GitLab can help you obtain the Dutch 30 % tax ruling, which provides a tax‑free allowance equal to 30 % of your salary for up to five years of employment [1][4]. After the five‑year period the ruling ends and the tax advantage is no longer available.
+CITED:    visas#12, visas#14
+
+q07 (answerable, answer)
+QUESTION: How long does it take the employee relations team to get back to me after I email them about a private matter?
+EXPECTED: They respond within one business day. Write to teammemberrelations@gitlab.com.
+CHATBOT:  The Team Member Relations team will respond within one business day after you email them about a private matter[1].
+CITED:    team-member-relations#3
+
+q11 (answerable, answer)
+QUESTION: How long do I need to stay in my current position before I can apply for a different internal opening?
+EXPECTED: Normally 6 months in your current role (12 months for SDR/BDR roles). Exceptions exist for business-impact cases, such as moving from an interim role to a permanent one, and for business-driven transfers such as realignments.
+CHATBOT:  You must generally be in your current role for 6 months before you can apply for another internal position, but SDR/BDR roles require 12 months [1]. Exceptions that can waive this timing include business‑impact moves, business‑driven transfers (e.g., realignments), or other approved cases [1][2].
+CITED:    promotions-transfers#30, promotions-transfers#31
+
+q09 (answerable, answer)
+QUESTION: Once I'm hired, will the company keep re-running my background check periodically?
+EXPECTED: No. Beyond the pre-hire/onboarding screening, current team members are not re-screened. You can opt in to an extra screening if it's needed to work with specific customers.
+CHATBOT:  GitLab does not automatically re‑run background checks on an ongoing basis; after the initial pre‑hire screening, no periodic re‑screenings are required for current team members unless they opt‑in or a specific customer request triggers an additional check[1].
+CITED:    contracts-probation-periods#7
+
+q02 (answerable, answer)
+QUESTION: Am I allowed to use a thumb stick or portable hard disk with my company computer?
+EXPECTED: No. They are not allowed and are blocked by default. If you have a business need, you can open an exception request, and Corporate Security will help set up an encrypted, password-protected device.
+CHATBOT:  No—you cannot use USB flash drives or portable hard disks on a GitLab‑managed device under normal circumstances; the policy blocks them by default and they are only permitted after you submit an approved exception request for a business need[2].
+CITED:    acceptable-use-policy#19
+
+q12 (answerable, answer)
+QUESTION: Will someone who started a few weeks before the annual review cycle get a performance rating?
+EXPECTED: No. Anyone with less than 3 months of tenure at the start of the cycle (for FY26, hired on or after October 13, 2025) is marked Too New to Rate and gets no formal assessment. Their manager should still hold a check-in conversation with them.
+CHATBOT:  Yes—employees who were hired before October 13 2025 receive a Performance and Growth Potential assessment and are eligible for the Annual Compensation Review; hires after that date are considered “Too New to Rate” and do not get a rating in that cycle [2].
+CITED:    talent-assessment#46
+
+q03 (answerable, answer)
+QUESTION: What should I do right away if my work phone or laptop goes missing?
+EXPECTED: Email panic@gitlab.com right away so the security and production teams can respond immediately. If the laptop was stolen, GitLab may ask for documentation such as a police report.
+CHATBOT:  If a work phone, laptop, or any device containing credentials is lost or stolen, you should immediately email panic@gitlab.com so the production and security teams can respond right away [1]. GitLab may later ask for theft documentation or a police report for a stolen laptop [1], and you’ll need to open a Policy Exception Request if you must use a non‑company device temporarily [2].
+CITED:    acceptable-use-policy#21, acceptable-use-policy#17
+
+q15 (answerable, answer)
+QUESTION: What disciplinary consequence applies to someone who gets back at a coworker for complaining about them?
+EXPECTED: Retaliation counts as a major infraction (Level 3), and the outcome is termination of employment.
+CHATBOT:  Retaliation is classified as a Level 3 infraction, which results in termination of employment[1].
+CITED:    anti-harassment#19
+
+q04 (answerable, answer)
+QUESTION: How long do I need to have been with the company before I can have colleagues give input on my performance through the multi-source review process?
+EXPECTED: You need at least 6 months of tenure. The process is usually timed before the mid-year and end-of-year check-ins.
+CHATBOT:  You must have been with GitLab for at least 6 months before you’re eligible to receive 360‑feedback from colleagues [1].
+CITED:    360-feedback#10
+
+q20 (answerable, refuse)
+QUESTION: can i put remote desktop software on my work laptop to fix my parents computer?
+EXPECTED: Generally no. High-risk remote administration tools such as TeamViewer and AnyDesk are prohibited on GitLab computing assets, because attackers commonly use them.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q23 (answerable, answer)
+QUESTION: got the internal job!! how long before i actually move over?
+EXPECTED: The two managers agree a transfer plan. Up to 4 weeks is usually reasonable, and the agreed date goes in your offer letter. Delays should be avoided, and a later date needs both managers to agree.
+CHATBOT:  Internal transfers are expected to happen quickly—most teams aim for a start date within about four weeks of the offer, though the exact timing is set by the current and new managers and should reflect what works best for the company, the projects and payroll alignment [5].
+CITED:    promotions-transfers#38
+
+q29 (answerable, answer)
+QUESTION: whats a good mix of praise vs criticism when giving someone feedback
+EXPECTED: The recommended ratio is about 4 positive comments for every constructive one.
+CHATBOT:  A recommended mix is roughly four pieces of positive (praise) feedback for every one piece of constructive (critical) feedback [2].
+CITED:    guidance-on-feedback#8
+
+q22 (answerable, answer)
+QUESTION: do i have to tell my boss before i apply for a job on another team?
+EXPECTED: Yes. Before you formally apply, you must talk to your current manager or your People Business Partner. Casual conversations about the role don't require telling your manager, and if you're uneasy about telling them, go to your PBP.
+CHATBOT:  Yes—you are required to speak with your current manager (or your People Business Partner) before submitting an internal application for a role on another team [3]. While you don’t need formal permission, the policy mandates that internal applicants inform their manager prior to applying.
+CITED:    promotions-transfers#31
+
+q30 (answerable, answer)
+QUESTION: someone keeps being super rude in slack threads, who do i go to
+EXPECTED: Raise it with that person's manager. If you prefer, email Team Member Relations (teammemberrelations@gitlab.com) directly.
+CHATBOT:  You should report the behavior to People Operations — submit a Compass request so they can open a private Slack channel with your People Business Partner, People Operations team, Team Member Relations, your manager and (if needed) the security team [3].
+CITED:    anti-harassment#14
+
+q26 (answerable, answer)
+QUESTION: can i expense my visa for the company summit?
+EXPECTED: Yes, for approved company events: the visa fee, visa photos, a lawyer's help, postage and the 30% ruling application. Only one attempt is covered. Relocation costs and visas for work authorization can't be expensed.
+CHATBOT:  Yes—you may expense the cost of a visa (and related fees such as pictures, lawyer, postage, or the 30 % ruling) when it’s for an approved GitLab/company event like a summit, but only for one visa attempt and only the items listed in the policy [1].
+CITED:    visas#6
+
+q27 (answerable, answer)
+QUESTION: oops i called my coworker the wrong pronoun in a meeting, what now
+EXPECTED: Correct yourself briefly and move on, without over-apologizing. If you only notice later, a short private apology with a promise to be more careful is fine.
+CHATBOT:  If you use the wrong pronoun, briefly correct yourself, apologize, and move on without making a big deal of it [1][2]. If you notice the mistake later, you can send a short follow‑up (“I realized I used the wrong pronoun earlier—sorry, I’ll be more mindful”) [1].
+CITED:    pronouns#10, orientation-identity#34
+
+q19 (answerable, answer)
+QUESTION: thinking of moving somewhere cheaper, would my salary drop?
+EXPECTED: Possibly. If the country or location factor changes, pay is adjusted to keep you at the same position in the new range, so moving to a lower location factor usually means a decrease. If both stay the same, pay doesn't change.
+CHATBOT:  Yes. GitLab adjusts compensation to the local market when you relocate, so moving to a lower‑paid (lower location‑factor) country can result in a salary decrease [1][3][5].
+CITED:    relocation#11, relocation#20, relocation#13
+
+q24 (answerable, answer)
+QUESTION: my manager wants to end my trial period early, is that a thing?
+EXPECTED: It's possible but not guaranteed. Your manager has to escalate the request by email to their manager and to the People Business Partner/Team Member Relations Specialist. They review risk, performance and the reason, sometimes with Legal. Don't expect approval.
+CHATBOT:  Yes – an early end to a probation (trial) period can be requested, but it must be escalated by the manager to a skip‑level and the People Business Partner/Team Member Relations Specialist for review of risk, performance and reason, and there is no guarantee it will be approved [1].
+CITED:    contracts-probation-periods#14
+
+q36 (answerable, answer)
+QUESTION: I've been here about six months and want to move to the Netherlands. Am I eligible, and will GitLab help with my visa?
+EXPECTED: Not yet. Relocation needs one year of tenure. The Netherlands is the only country where GitLab sponsors a move, and you must also not be on a PIP and meet the Dutch salary requirement. The one-year rule may be waived for people in unsafe environments.
+CHATBOT:  You are not eligible under the standard policy because a minimum one‑year tenure is required for a long‑term relocation, and you have only six months at GitLab [3][4]. GitLab does sponsor relocations to the Netherlands and can help with Dutch work‑permit applications once you meet the tenure and right‑to‑work requirements [1][4]. However, the one‑year requirement may be waived if you belong to an under‑represented group that is unsafe or mistreated in your current country, or if violence makes your environment unsafe [2].
+CITED:    relocation#15, visas#17, relocation#14, visas#10
+
+q40 (answerable, answer)
+QUESTION: Could I relocate permanently to Brazil and keep my GitLab job?
+EXPECTED: Not based on these pages. Relocation is only allowed to countries where GitLab has an entity with no hiring restrictions, and Brazil isn't on the list of GitLab entities.
+CHATBOT:  You can only relocate permanently to a country where GitLab already has an open‑hiring entity and no hiring restrictions, you have at least one year of tenure, and you already hold the right‑to‑work documentation for that country; GitLab does not provide sponsorship or immigration assistance for any location except the Netherlands [1][3][5]. If Brazil meets the “entity‑open for hiring” and “no hiring‑restriction” criteria and you can prove eligibility to work there, the move could be approved, otherwise it would be denied [1][5].
+CITED:    relocation#10, relocation#14, relocation#15
+
+q38 (answerable, answer)
+QUESTION: I got promoted halfway through the year. How will that affect my annual rating, and what raise should I expect?
+EXPECTED: You're rated against your new level and peers, starting from Box 4 and calibrated up or down based on your whole year. The promotion raise is typically 5% to 10% of cash compensation, and more than 10% needs extra justification.
+CHATBOT:  A promotion that occurs mid‑year means your FY26 Talent Assessment rating will start from the Box 4 baseline for promoted employees and then be calibrated up or down based on the totality of your performance—including how well you performed before the promotion, how quickly you’ve adjusted to the new scope, and any early‑year achievements or challenges [2]. For compensation, GitLab typically recommends a 5 %–10 % cash‑salary increase for a promotion (with equity added separately), but the exact raise will also depend on factors such as the timing of the promotion, your current band placement, location, prior increases, and the company’s budget [1][3].
+CITED:    promotions-transfers#5, talent-assessment#50, talent-assessment#64
+
+q43 (unanswerable, refuse)
+QUESTION: What exact salary do I need to earn to qualify for the Dutch highly skilled migrant permit?
+EXPECTED: Not covered. The pages mention an age-dependent minimum salary and link to the IND, but give no figure.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q41 (unanswerable, refuse)
+QUESTION: What's the maximum amount my manager can spend on a retirement gift for me?
+EXPECTED: Not covered. The pages say managers can give a gift within the travel and expense policy limits, but don't state an amount.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q44 (unanswerable, refuse)
+QUESTION: How many weeks of paid parental leave can I take?
+EXPECTED: Not covered. The pages mention new-parent swag and parental leave only in passing, with no leave length.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q49 (unanswerable, refuse)
+QUESTION: Does the company reimburse my home internet bill?
+EXPECTED: Not covered anywhere in these pages.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q42 (unanswerable, refuse)
+QUESTION: How many days of paid leave do I get if a natural disaster hits where I live?
+EXPECTED: Not covered. The incident response page points to the general time off policy but gives no number of days.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
+
+q46 (unanswerable, refuse)
+QUESTION: How much is the bonus for covering a manager role temporarily?
+EXPECTED: Not covered. The promotions page says managers should submit an interim bonus request, but the amount and calculation are on a page not included here.
+CHATBOT:  I don't know based on the handbook.
+CITED:    -
